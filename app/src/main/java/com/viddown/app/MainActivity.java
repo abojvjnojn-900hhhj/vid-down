@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
                 r.addOption("--merge-output-format","mp4");
                 r.addOption("-o",new File(dir,name+".%(ext)s").getAbsolutePath());
                 YoutubeDL.getInstance().execute(r,"dl",(p,eta,line)->
-                    runOnUiThread(()->status.setText("جاري التنزيل "+(int)p+"%")));
+                    runOnUiThread(()->status.setText("جاري التنزيل "+p.intValue()+"%")));
                 File[] fs=dir.listFiles((d,n)->n.startsWith(name));
                 if(fs==null||fs.length==0) throw new Exception("الملف منزلش");
                 saveToGallery(fs[0]);
