@@ -26,8 +26,8 @@ public class MainActivity extends Activity {
             input.setText(getIntent().getStringExtra(Intent.EXTRA_TEXT));
         new Thread(()->{
             try{
-                YoutubeDL.getInstance().init(this);
-                FFmpeg.getInstance().init(this);
+        YoutubeDL.getInstance().init(this);try{YoutubeDL.getInstance().updateYoutubeDL(this,YoutubeDL.UpdateChannel.STABLE);}catch(Exception e2){}
+                FFmpeg.getInstance().init(this);        
                 ready=true;
                 runOnUiThread(()->{status.setText("جاهز"); btn.setEnabled(true);});
             }catch(Exception e){ runOnUiThread(()->status.setText("خطأ تجهيز: "+e.getMessage())); }
