@@ -47,8 +47,8 @@ public class MainActivity extends Activity {
                 r.addOption("-f","bv*[height<=1080]+ba/b[height<=1080]/b");
                 r.addOption("--merge-output-format","mp4");
                 r.addOption("-o",new File(dir,name+".%(ext)s").getAbsolutePath());
-                YoutubeDL.getInstance().execute(r,"dl",(p,eta,line)->
-                    runOnUiThread(()->status.setText("جاري التنزيل "+p.intValue()+"%")));
+                YoutubeDL.getInstance().execute(r,"dl",(p,eta,line)->{
+                    runOnUiThread(()->status.setText("جاري التنزيل "+p.intValue()+"%") );return kotlin.Unit.INSTANCE;});
                 File[] fs=dir.listFiles((d,n)->n.startsWith(name));
                 if(fs==null||fs.length==0) throw new Exception("الملف منزلش");
                 saveToGallery(fs[0]);
