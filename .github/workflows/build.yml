@@ -27,7 +27,7 @@ jobs:
         run: gradle assembleDebug
 
       - name: Upload APK
-        uses: actions/upload-artifact@7
+        uses: actions/upload-artifact@v7
         with:
           name: viddown-apk
           path: app/build/outputs/apk/debug/app-debug.apk
