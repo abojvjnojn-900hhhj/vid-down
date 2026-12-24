@@ -6,7 +6,7 @@
     <application
         android:label="VidDown"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="true" android:extractNativeLibs="true">
 
         <activity
             android:name=".MainActivity"
