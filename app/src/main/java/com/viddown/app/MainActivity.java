@@ -10,7 +10,7 @@ import com.yausername.ffmpeg.FFmpeg;
 import com.yausername.youtubedl_android.*;
 import java.io.*;
 public class MainActivity extends Activity {
-    EditText input; TextView status; Button btn; boolean ready=false;
+    EditText input; TextView status; Button btn; Spinner quality; boolean ready=false;
     protected void onCreate(Bundle b){
         super.onCreate(b);
         LinearLayout l=new LinearLayout(this);
@@ -20,7 +20,7 @@ public class MainActivity extends Activity {
         input=new EditText(this); input.setHint("الصق رابط فيس بوك أو يوتيوب");
         btn=new Button(this); btn.setText("تنزيل الفيديو"); btn.setEnabled(false);
         status=new TextView(this); status.setText("جاري التجهيز أول مرة..."); status.setGravity(Gravity.CENTER);
-        l.addView(t); l.addView(input); l.addView(btn); l.addView(status);
+        quality=new Spinner(this); quality.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,new String[]{"1080","720","480","360"}));l.addView(quality); l.addView(input); l.addView(btn); l.addView(status);
         setContentView(l);
         if(getIntent()!=null && Intent.ACTION_SEND.equals(getIntent().getAction()))
             input.setText(getIntent().getStringExtra(Intent.EXTRA_TEXT));
@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
         btn.setOnClickListener(v->download());
     }
     void download(){
-        String url=input.getText().toString().trim();
+        String q=quality.getSelectedItem().toString();String url=input.getText().toString().trim();
         if(!ready||url.isEmpty()){status.setText("الصق الرابط الأول"); return;}
         btn.setEnabled(false); status.setText("جاري التنزيل 0%");
         new Thread(()->{
@@ -44,7 +44,7 @@ public class MainActivity extends Activity {
                 String name="video_"+System.currentTimeMillis();
                 YoutubeDLRequest r=new YoutubeDLRequest(url);
                 r.addOption("--no-playlist");
-                r.addOption("-f","bv*[height<=1080]+ba/b[height<=1080]/b");
+                r.addOption("-f","bv*[height<="+q+"]+ba/b[height<="+q+" ]/b");
                 r.addOption("--merge-output-format","mp4");
                 r.addOption("-o",new File(dir,name+".%(ext)s").getAbsolutePath());
                 YoutubeDL.getInstance().execute(r,"dl",(p,eta,line)->{
